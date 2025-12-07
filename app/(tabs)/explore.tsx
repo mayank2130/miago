@@ -1,6 +1,5 @@
 import { GradientBackground } from "@/components/gradient-background";
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import {
   Image,
@@ -53,12 +52,7 @@ export default function ProfileScreen() {
               </View>
 
               <View style={styles.progressBarBg}>
-                <LinearGradient
-                  colors={["#8A6FE8", "#6A4BC8"]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={[styles.progressBarFill, { width: "56%" }]} // 84/150 is approx 56%
-                />
+                <View style={[styles.progressBarFill, { width: "56%" }]} />
               </View>
 
               <Text style={styles.progressDetailText}>

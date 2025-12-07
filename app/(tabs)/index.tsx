@@ -205,7 +205,7 @@ const Section = ({ title, data }: { title: string; data: any[] }) => (
       renderItem={({ item }) => (
         <TouchableOpacity
           style={styles.card}
-          onPress={() => router.push({ pathname: "/category/[id]", params: { id: item.id, title: item.title } })}
+          onPress={() => router.push({ pathname: "/(tabs)/category/[id]", params: { id: item.id, title: item.title } })}
         >
           <ImageBackground
             source={{ uri: item.image }}
@@ -213,7 +213,7 @@ const Section = ({ title, data }: { title: string; data: any[] }) => (
             imageStyle={{ borderRadius: 16 }}
           >
             <LinearGradient
-              colors={["transparent", "rgba(0,0,0,0.8)"]}
+              colors={["rgba(0,0,0,0.3)", "rgba(0,0,0,0.8)"]}
               style={styles.cardOverlay}
             >
               <Text style={styles.cardTitle}>{item.title}</Text>
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
   listContent: { paddingLeft: 20 },
   card: { width: 140, height: 140, marginRight: 15 },
   cardImage: { width: "100%", height: "100%", justifyContent: "flex-end" },
-  cardOverlay: { padding: 10, borderRadius: 16 },
+  cardOverlay: { padding: 10, borderRadius: 16, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
   cardTitle: { color: "#fff", fontSize: 14, fontWeight: "600" },
 
   // Search Results & Lesson Card

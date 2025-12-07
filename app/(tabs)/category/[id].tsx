@@ -45,28 +45,48 @@ export default function CategoryScreen() {
   const { id, title } = useLocalSearchParams<{ id: string; title: string }>();
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Filter lessons based on search
   const filteredLessons = LESSONS_DATA.filter((lesson) =>
     lesson.title.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
     <GradientBackground>
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        <SafeAreaView style={styles.safeAreaContent}>
-          {/* 1. Header with Back Button */}
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => router.back()}
-          >
+      <SafeAreaView style={styles.safeArea} edges={["top"]}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Header */}
+          <View style={styles.header}>
+            <View style={styles.userInfo}>
+              <Image
+                source={{ uri: "https://i.pravatar.cc/150?img=5" }}
+                style={styles.avatar}
+              />
+              <View style={styles.userTextContainer}>
+                <Text style={styles.userName}>Knight</Text>
+                <View style={styles.progressBarBg}>
+                  <View style={styles.progressBarFill} />
+                </View>
+              </View>
+            </View>
+            <View style={styles.headerIcons}>
+              <TouchableOpacity style={styles.iconBtn}>
+                <Feather name="bookmark" size={24} color="#fff" />
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.iconBtn}>
+                <Feather name="menu" size={24} color="#fff" />
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          {/* Back Button */}
+          <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
             <Feather name="chevron-left" size={24} color="#fff" />
             <Text style={styles.backText}>back</Text>
           </TouchableOpacity>
 
-          {/* 2. Category Title & Description */}
+          {/* Title Section */}
           <View style={styles.titleSection}>
             <Text style={styles.categoryTitle}>{title || "Category"}</Text>
             <Text style={styles.categoryDescription}>
@@ -74,7 +94,7 @@ export default function CategoryScreen() {
             </Text>
           </View>
 
-          {/* 3. Search Bar */}
+          {/* Search Bar */}
           <View style={styles.searchContainer}>
             <Feather name="search" size={20} color="#aaa" style={styles.searchIcon} />
             <TextInput
@@ -91,28 +111,26 @@ export default function CategoryScreen() {
             )}
           </View>
 
-          {/* 4. Lesson List */}
+          {/* Lesson List */}
           <View style={styles.lessonsList}>
             {filteredLessons.length === 0 ? (
               <Text style={styles.noResultsText}>No lessons found</Text>
             ) : (
               filteredLessons.map((lesson) => (
-                <LessonCard key={lesson.id} item={lesson} />
+                <LessonCard item={lesson} key={lesson.id as string} />
               ))
             )}
           </View>
-        </SafeAreaView>
-      </ScrollView>
+        </ScrollView>
+      </SafeAreaView>
     </GradientBackground>
   );
 }
 
-// --- Sub-Components ---
-
-const LessonCard = ({ item }: { item: any }) => {
+const LessonCard = ({ item, key }: { item: any, key: string }) => {
   const navigateToLesson = (tab?: "learn" | "practice") => {
     router.push({
-      pathname: "/lesson/[id]",
+      pathname: "/(tabs)/lesson/[id]",
       params: { id: item.id, title: item.title, tab: tab || "learn" },
     });
   };
@@ -123,7 +141,6 @@ const LessonCard = ({ item }: { item: any }) => {
       activeOpacity={0.9}
       onPress={() => navigateToLesson()}
     >
-      {/* Card Header: Title & Bookmark */}
       <View style={styles.cardHeader}>
         <Text style={styles.lessonTitle}>{item.title}</Text>
         <TouchableOpacity>
@@ -131,7 +148,6 @@ const LessonCard = ({ item }: { item: any }) => {
         </TouchableOpacity>
       </View>
 
-      {/* Metadata: Author • Time • Diamonds */}
       <View style={styles.metaContainer}>
         <Text style={styles.metaText}>{item.author}</Text>
         <Text style={styles.dotSeparator}>•</Text>
@@ -143,24 +159,14 @@ const LessonCard = ({ item }: { item: any }) => {
         </View>
       </View>
 
-      {/* Lesson Image */}
       <Image source={{ uri: item.image }} style={styles.lessonImage} />
 
-      {/* Action Buttons */}
       <View style={styles.actionsRow}>
-        <TouchableOpacity
-          style={styles.actionButton}
-          onPress={() => navigateToLesson("learn")}
-        >
+        <TouchableOpacity style={styles.actionButton} onPress={() => navigateToLesson("learn")}>
           <Text style={styles.actionButtonText}>Learn</Text>
         </TouchableOpacity>
-
         <View style={{ width: 12 }} />
-
-        <TouchableOpacity
-          style={styles.actionButton}
-          onPress={() => navigateToLesson("practice")}
-        >
+        <TouchableOpacity style={styles.actionButton} onPress={() => navigateToLesson("practice")}>
           <Text style={styles.actionButtonText}>Practice</Text>
         </TouchableOpacity>
       </View>
@@ -169,45 +175,38 @@ const LessonCard = ({ item }: { item: any }) => {
 };
 
 const styles = StyleSheet.create({
-  // Layout
-  scrollContent: {
-    flexGrow: 1,
-  },
-  safeAreaContent: {
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 40,
-  },
-
-  // Header
-  backButton: {
+  safeArea: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingBottom: 20 },
+  
+  header: {
     flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 24,
+    marginTop: 10,
+    marginBottom: 16,
   },
-  backText: {
-    color: "#fff",
-    fontSize: 16,
-    marginLeft: 4,
+  userInfo: { flexDirection: "row", alignItems: "center" },
+  avatar: {
+    width: 45,
+    height: 45,
+    borderRadius: 22.5,
+    borderWidth: 2,
+    borderColor: "#8A6FE8",
   },
+  userTextContainer: { marginLeft: 10 },
+  userName: { color: "#E94560", fontWeight: "bold", fontSize: 14, marginBottom: 4 },
+  progressBarBg: { width: 80, height: 6, backgroundColor: "#2c2c40", borderRadius: 3 },
+  progressBarFill: { width: "60%", height: "100%", backgroundColor: "#8A6FE8", borderRadius: 3 },
+  headerIcons: { flexDirection: "row", gap: 15 },
+  iconBtn: { padding: 4 },
 
-  // Title Section
-  titleSection: {
-    marginBottom: 24,
-  },
-  categoryTitle: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: "#fff",
-    marginBottom: 8,
-  },
-  categoryDescription: {
-    fontSize: 15,
-    color: "#aaa",
-    lineHeight: 22,
-  },
+  backButton: { flexDirection: "row", alignItems: "center", marginBottom: 24 },
+  backText: { color: "#fff", fontSize: 16, marginLeft: 4 },
 
-  // Search
+  titleSection: { marginBottom: 24 },
+  categoryTitle: { fontSize: 28, fontWeight: "bold", color: "#fff", marginBottom: 8 },
+  categoryDescription: { fontSize: 15, color: "#aaa", lineHeight: 22 },
+
   searchContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -219,77 +218,21 @@ const styles = StyleSheet.create({
     height: 50,
     marginBottom: 30,
   },
-  searchIcon: {
-    marginRight: 10,
-  },
-  searchInput: {
-    flex: 1,
-    color: "#fff",
-    fontSize: 15,
-  },
-  noResultsText: {
-    color: "#aaa",
-    fontSize: 16,
-    textAlign: "center",
-    marginTop: 20,
-  },
+  searchIcon: { marginRight: 10 },
+  searchInput: { flex: 1, color: "#fff", fontSize: 15 },
+  noResultsText: { color: "#aaa", fontSize: 16, textAlign: "center", marginTop: 20 },
 
-  // Lessons List
-  lessonsList: {
-    gap: 32,
-  },
-
-  // Lesson Card Styles
-  cardContainer: {
-    flexDirection: "column",
-  },
-  cardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    marginBottom: 6,
-  },
-  lessonTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#fff",
-    flex: 1,
-    marginRight: 10,
-  },
-  metaContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  metaText: {
-    color: "#aaa",
-    fontSize: 13,
-  },
-  dotSeparator: {
-    color: "#666",
-    fontSize: 13,
-    marginHorizontal: 6,
-  },
-  diamondBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  diamondText: {
-    color: "#8A6FE8",
-    fontSize: 13,
-    fontWeight: "600",
-  },
-  lessonImage: {
-    width: "100%",
-    height: 180,
-    borderRadius: 12,
-    marginBottom: 16,
-    backgroundColor: "#2c2c40",
-  },
-  actionsRow: {
-    flexDirection: "row",
-  },
+  lessonsList: { gap: 32 },
+  cardContainer: { flexDirection: "column" },
+  cardHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 },
+  lessonTitle: { fontSize: 18, fontWeight: "600", color: "#fff", flex: 1, marginRight: 10 },
+  metaContainer: { flexDirection: "row", alignItems: "center", marginBottom: 16 },
+  metaText: { color: "#aaa", fontSize: 13 },
+  dotSeparator: { color: "#666", fontSize: 13, marginHorizontal: 6 },
+  diamondBadge: { flexDirection: "row", alignItems: "center", gap: 4 },
+  diamondText: { color: "#8A6FE8", fontSize: 13, fontWeight: "600" },
+  lessonImage: { width: "100%", height: 180, borderRadius: 12, marginBottom: 16, backgroundColor: "#2c2c40" },
+  actionsRow: { flexDirection: "row" },
   actionButton: {
     flex: 1,
     height: 44,
@@ -300,10 +243,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  actionButtonText: {
-    color: "#fff",
-    fontSize: 15,
-    fontWeight: "500",
-  },
+  actionButtonText: { color: "#fff", fontSize: 15, fontWeight: "500" },
 });
 
