@@ -1,112 +1,200 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { GradientBackground } from "@/components/gradient-background";
+import { FontAwesome5, Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import React from "react";
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
-
-export default function TabTwoScreen() {
+export default function ProfileScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+      <GradientBackground>
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+          >
+        <SafeAreaView style={styles.safeArea}>
+            {/* Header Section */}
+            <View style={styles.header}>
+              <Image
+                source={{ uri: "https://i.pravatar.cc/150?img=5" }}
+                style={styles.avatar}
+              />
+              <Text style={styles.userName}>Sophia Crown</Text>
+            </View>
+
+            {/* Progress Card */}
+            <View style={styles.card}>
+              <View style={styles.progressHeader}>
+                <View style={styles.rankContainer}>
+                  <FontAwesome5
+                    name="chess-knight"
+                    size={16}
+                    color="#E94560"
+                    style={{ marginRight: 8 }}
+                  />
+                  <Text style={styles.rankText}>Knight</Text>
+                </View>
+                <View style={styles.pointsContainer}>
+                  <Ionicons
+                    name="diamond-outline"
+                    size={16}
+                    color="#8A6FE8"
+                    style={{ marginRight: 4 }}
+                  />
+                  <Text style={styles.pointsText}>84 / 150</Text>
+                </View>
+              </View>
+
+              <View style={styles.progressBarBg}>
+                <LinearGradient
+                  colors={["#8A6FE8", "#6A4BC8"]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={[styles.progressBarFill, { width: "56%" }]} // 84/150 is approx 56%
+                />
+              </View>
+
+              <Text style={styles.progressDetailText}>
+                66 string points away from{" "}
+                <Text style={styles.nextRankText}>
+                  <FontAwesome5 name="chess-queen" size={14} /> Queen
+                </Text>
+              </Text>
+
+              <TouchableOpacity>
+                <Text style={styles.linkText}>See all tiers</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Content Section */}
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>Content</Text>
+              <View style={styles.card}>
+                <ListItem label="Saved lessons" icon="chevron-forward" />
+                <View style={styles.divider} />
+                <ListItem label="Recently watched" icon="chevron-forward" />
+              </View>
+            </View>
+
+            {/* General Section */}
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>General</Text>
+              <View style={styles.card}>
+                <ListItem
+                  label="Name"
+                  value="Sophia Crown"
+                  icon="pencil-outline"
+                  isEditIcon
+                />
+              </View>
+            </View>
+
+            {/* Extra padding for tab bar */}
+            <View style={{ height: 20 }} />
+        </SafeAreaView>
+          </ScrollView>
+      </GradientBackground>
   );
 }
 
+// Reusable List Item Component
+const ListItem = ({
+  label,
+  value,
+  icon,
+  isEditIcon,
+}: {
+  label: string;
+  value?: string;
+  icon: any;
+  isEditIcon?: boolean;
+}) => (
+  <TouchableOpacity style={styles.listItem}>
+    <Text style={styles.listItemLabel}>{label}</Text>
+    <View style={styles.listItemRight}>
+      {value && <Text style={styles.listItemValue}>{value}</Text>}
+      <Ionicons
+        name={icon}
+        size={20}
+        color={isEditIcon ? "#fff" : "#666"}
+        style={{ marginLeft: 10 }}
+      />
+    </View>
+  </TouchableOpacity>
+);
+
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: { flex: 1, backgroundColor: "#0d0d1f" },
+  safeArea: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 20 },
+
+  header: { alignItems: "center", marginBottom: 30 },
+  avatar: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    borderWidth: 3,
+    borderColor: "#8A6FE8",
+    marginBottom: 16,
   },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
+  userName: { fontSize: 24, fontWeight: "bold", color: "#fff" },
+
+  card: {
+    backgroundColor: "#1c1c2e",
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 24,
   },
+  progressHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 16,
+  },
+  rankContainer: { flexDirection: "row", alignItems: "center" },
+  rankText: { color: "#E94560", fontWeight: "bold", fontSize: 16 },
+  pointsContainer: { flexDirection: "row", alignItems: "center" },
+  pointsText: { color: "#8A6FE8", fontWeight: "600", fontSize: 14 },
+
+  progressBarBg: {
+    height: 8,
+    backgroundColor: "#2c2c40",
+    borderRadius: 4,
+    marginBottom: 12,
+  },
+  progressBarFill: { height: "100%", borderRadius: 4 },
+
+  progressDetailText: { color: "#aaa", fontSize: 14, marginBottom: 8 },
+  nextRankText: { color: "#d946ef", fontWeight: "bold" },
+  linkText: {
+    color: "#8A6FE8",
+    fontSize: 14,
+    fontWeight: "600",
+    textDecorationLine: "underline",
+  },
+
+  sectionContainer: { marginBottom: 24 },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#fff",
+    marginBottom: 12,
+  },
+
+  listItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 12,
+  },
+  listItemLabel: { color: "#aaa", fontSize: 16 },
+  listItemRight: { flexDirection: "row", alignItems: "center" },
+  listItemValue: { color: "#fff", fontSize: 16, marginRight: 8 },
+  divider: { height: 1, backgroundColor: "#2c2c40" },
 });

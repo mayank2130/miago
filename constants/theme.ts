@@ -8,6 +8,35 @@ import { Platform } from 'react-native';
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
+/**
+ * App theme colors matching Figma design
+ */
+export const AppColors = {
+  // Background colors (from Figma)
+  background: {
+    primary: '#140527',      // Main deep purple
+    glow: '#0C445B',         // Teal center glow
+  },
+  // Accent/brand colors
+  accent: {
+    primary: '#8A6FE8',      // Purple accent
+    secondary: '#6A4BC8',    // Darker purple accent
+  },
+  // Input/form colors
+  input: {
+    background: '#1c1c2e',
+    border: '#27303F',
+    placeholder: '#666',
+    icon: '#888',
+  },
+  // Text colors
+  text: {
+    primary: '#fff',
+    secondary: '#aaa',
+    muted: '#666',
+  },
+};
+
 export const Colors = {
   light: {
     text: '#11181C',
@@ -19,7 +48,7 @@ export const Colors = {
   },
   dark: {
     text: '#ECEDEE',
-    background: '#151718',
+    background: AppColors.background.primary,
     tint: tintColorDark,
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
