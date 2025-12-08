@@ -1,50 +1,42 @@
-# Welcome to your Expo app 👋
+## 1. Technology Stack
+We have selected a robust, modern stack focused on developer velocity and application performance.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### **Frontend & Mobile Infrastructure**
+* **Framework:** **React Native (via Expo)** – Ensures a native-grade experience on both iOS and Android with a single codebase.
+* **Language:** **TypeScript** – Provides strict type safety to reduce runtime errors and enhance code maintainability.
+* **Routing:** **Expo Router** – File-based routing for seamless navigation and deep-linking capabilities.
+* **Media:** **Expo Video** – High-performance video playback engine supporting fullscreen, seeking, and custom control overlays.
+* **Styling:** Custom Component Architecture with **Expo Linear Gradient** and **Expo Blur** for the signature "Glassmorphism" dark-mode aesthetic.
 
-## Get started
+### **Backend & Infrastructure (BaaS)**
+* **Core Backend:** **Supabase** – An open-source Firebase alternative providing:
+    * **PostgreSQL Database:** Relational data storage for structured lesson content.
+    * **Authentication:** Secure user management (Email/Password + OAuth providers).
+    * **Storage:** Hosting for user assets (avatars) and static resources.
+    * **Row Level Security (RLS):** granular data protection policies.
 
-1. Install dependencies
+## 2. Core Feature Modules
 
-   ```bash
-   npm install
-   ```
+### **A. User Authentication & Profile**
+* Secure Sign-Up/Sign-In flows.
+* Password recovery workflows (Deep linking).
+* User profiles with customizable avatars and "Rank" display (e.g., Knight, Queen).
 
-2. Start the app
+### **B. Educational Content Delivery**
+* **Categorized Learning:** Content organized into "Foundations," "Mechanics," and "Styles."
+* **Search Engine:** Real-time filtering of categories and individual lessons.
+* **Immersive Player:** Custom video player with gesture controls, skip-forward/back (15s), and distraction-free fullscreen mode.
 
-   ```bash
-   npx expo start
-   ```
+### **C. Analytics & Gamification**
+* **Progress Tracking:** Visual progress bars indicating course completion rates.
+* **Currency System:** "Diamonds" earned via lesson completion to drive user retention.
+* **Streak Tracking:** Analytics dashboard to monitor daily activity and watched history.
 
-In the output, you'll find options to open the app in a
+## 3. High-Level Data Schema (Supabase)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+To support the features above, the database schema is structured as follows:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+* `users`: Stores ID, email, display name, current rank, and total XP/Diamonds.
+* `categories`: Stores grouping logic (e.g., "Alternate Picking") and thumbnail assets.
+* `lessons`: Contains video URLs, descriptions, duration, and foreign key links to Categories.
+* `user_progress`: A join table tracking which user has completed which lesson and their playback timestamp.
